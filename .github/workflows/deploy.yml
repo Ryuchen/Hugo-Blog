@@ -1,43 +1,31 @@
-name: github pages
-
+name: Build Hugo blog
 on:
+  pull_request:
   push:
-    branches:
-      - master  # Set a branch to deploy
+    branches: [master, "codex/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
-    runs-on: ubuntu-20.04
+  verify:
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
-          submodules: false  # Fetch Hugo themes (true OR recursive)
-          fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+          persist-credentials: false
+      - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.79.0'
+          hugo-version: '0.148.2'
           extended: true
-
-      - name: Build
-        run: hugo
-
-      - name: Github Deploy
-        uses: peaceiris/actions-gh-pages@v3
+      - run: scripts/blog build "$RUNNER_TEMP/blog"
+      - name: Verify ImageBed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-release.py "$RUNNER_TEMP/blog" --imagebed
+      - uses: actions/upload-artifact@v4
         with:
-          deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
-          external_repository: Ryuchen/ryuchen.github.io
-          publish_branch: master
-          publish_dir: ./public
-
-      - name: Tencent Deploy
-        uses: burnett01/rsync-deployments@4.1
-        with:
-          switches: -avzr --delete
-          path: ./public/*
-          remote_path: /opt/Blog
-          remote_host: ${{ secrets.TENCENT_DEPLOY_HOST }}
-          remote_port: ${{ secrets.TENCENT_DEPLOY_PORT }}
-          remote_user: ${{ secrets.TENCENT_DEPLOY_USER }}
-          remote_key: ${{ secrets.TENCENT_DEPLOY_KEY }}
+          name: blog-preview
+          path: ${{ runner.temp }}/blog
+          retention-days: 7

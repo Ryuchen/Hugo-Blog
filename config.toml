@@ -1,4 +1,4 @@
-baseURL = "https://ryuchen.club"
+baseURL = "https://ryuchen.github.io/"
 title = "Sweet House"
 copyright = "Copyright © 2018–2020, WangOO and Ryuchen, all rights reserved."
 languageCode = "zh"
@@ -7,7 +7,8 @@ enableInlineShortcodes = true
 footnoteReturnLinkContents = "^"
 enableEmoji = true
 theme = "ryu"
-paginate = 6
+[pagination]
+  pagerSize = 6
 
 [menu]
   [[menu.main]]
@@ -91,18 +92,18 @@ paginate = 6
     theme = "dark"
 
   [params.gitment] # Gitment is a comment system based on GitHub issues. see https://github.com/imsun/gitment
-    enable = false         
+    enable = false
     owner = "Ryuchen"              # Your GitHub ID
     repo = "ryuchen.github.io"               # The repo to store comments
     clientId = "cda75f43f62ef6ebc3ea"           # Your client ID
-    clientSecret = "e405fb603c664a6436a481917a7ee70931413268"       # Your client secret
+
 
   [params.gittalk] # Gittalk is a comment system based on GitHub issues. see https://github.com/gittalk/gittalk
-    enable = true         
+    enable = false
     owner = "Ryuchen"              # Your GitHub ID
     repo = "ryuchen.github.io"               # The repo to store comments
     clientId = "cda75f43f62ef6ebc3ea"           # Your client ID
-    clientSecret = "e405fb603c664a6436a481917a7ee70931413268"       # Your client secret
+
 
   # Valine.
   # You can get your appid and appkey from https://leancloud.cn
@@ -113,7 +114,7 @@ paginate = 6
     appKey = 'HjW84kSxDJlBMXaoqUUBR7PA'
     notify = false  # mail notifier , https://github.com/xCss/Valine/wiki
     verify = false # Verification code
-    avatar = 'mm' 
+    avatar = 'mm'
     placeholder = '说点什么吧...'
     visitor = true
 
