@@ -2,8 +2,7 @@
 title = "{{ replace .Name "-" " " | title }}"
 date = "{{ .Date }}"
 author = [
-    "Ryuchen",
-    "WangOO"
+    "Ryuchen"
 ]
 tags = [
     "个人生活"

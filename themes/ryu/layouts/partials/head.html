@@ -32,6 +32,8 @@
   {{ end }}
 {{ end }}
 
+<link rel="stylesheet" href='{{ "css/misans-theme.css" | relURL }}'>
+
 {{ range .Site.Params.customCSS -}}
   <link rel="stylesheet" href='{{ "css/" | relURL }}{{ . }}'>
 {{ end }}

@@ -27,11 +27,7 @@
                         {{- with .Resources.GetMatch (strings.TrimPrefix "/images/" (index $images 0)) -}}
                             {{- $image := .Fill "700x450" -}}
                             <a href="{{ $page.RelPermalink }}" class="d-block">
-                                {{ if $.Site.IsServer }}
-                                    <img data-src="{{ $image.RelPermalink }}" class="img-fluid rounded" alt="{{ $page.Title }}">
-                                {{ else }}
-                                    <img data-src="https://cdn.jsdelivr.net/gh/Ryuchen/ryuchen.github.io@master{{ $image.RelPermalink }}" class="img-fluid rounded" alt="{{ $page.Title }}">
-                                {{ end }}
+                                <img data-src="{{ $image.RelPermalink }}" class="img-fluid rounded" alt="{{ $page.Title }}">
                             </a>
                         {{- end -}}
                     {{- end -}}

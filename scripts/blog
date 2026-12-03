@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+HUGO_BIN=${HUGO_BIN:-hugo}
+if ! command -v "$HUGO_BIN" >/dev/null 2>&1 && [[ -x ./hugo ]]; then HUGO_BIN=./hugo; fi
+if ! "$HUGO_BIN" version | grep -Eq 'v0\.148\.2.*extended'; then
+  echo '需要 Hugo Extended 0.148.2，可用 HUGO_BIN 指定路径。' >&2
+  exit 1
+fi
+case "${1:-}" in
+  new)
+    [[ "${2:-}" =~ ^[a-z0-9][a-z0-9-]*$ && $# -eq 2 ]] || { echo '用法：scripts/blog new <文章-slug>' >&2; exit 2; }
+    "$HUGO_BIN" new content "posts/$2/index.md"
+    ;;
+  preview)
+    shift
+    exec "$HUGO_BIN" server --buildDrafts --bind 127.0.0.1 "$@"
+    ;;
+  build)
+    out=${2:-.blog-dist}
+    [[ ! -e "$out" || ( -d "$out" && -z "$(ls -A "$out")" ) ]] || {
+      echo '请指定不存在或为空的构建目录，不覆盖已有文件。' >&2; exit 2;
+    }
+    "$HUGO_BIN" --environment production --destination "$out"
+    python3 scripts/check-release.py "$out"
+    ;;
+  *)
+    echo '用法：scripts/blog {new <slug>|preview [Hugo 参数]|build [空输出目录]}' >&2; exit 2 ;;
+esac
