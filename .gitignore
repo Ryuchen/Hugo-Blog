@@ -30,3 +30,9 @@ _testmain.go
 
 # Local fresh build; GitHub Pages receives an artifact, not this folder.
 /.blog-dist/
+
+# Local Hugo executable, cache and generated site.
+/hugo
+/.hugo_build.lock
+/resources/_gen/
+/public/
